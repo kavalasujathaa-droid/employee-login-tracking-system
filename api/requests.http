@@ -1,0 +1,43 @@
+# Example requests for REST Client or manual testing.
+# Start server, run seed.py first. Keep cookies enabled.
+# Replace token placeholders after CSRF and login calls.
+@base = http://127.0.0.1:5000
+@csrf = REPLACE_WITH_CURRENT_TOKEN
+
+### Obtain CSRF token
+GET {{base}}/api/csrf
+
+### Sign in as demo admin
+POST {{base}}/api/login
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+
+{"identifier":"admin","password":"DemoOnly123!"}
+
+### Dashboard
+GET {{base}}/api/dashboard
+
+### Accounts
+GET {{base}}/api/users
+
+### Active logs
+GET {{base}}/api/logs?status=active
+
+### Weekly CSV report
+GET {{base}}/api/reports?period=weekly&format=csv
+
+### Logout (use rotated token)
+POST {{base}}/api/logout
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+
+{}
+
+### Activity analytics
+GET {{base}}/api/analytics
+
+### Filter audit history
+GET {{base}}/api/logs?q=Demo&status=active
+
+### Health check
+GET {{base}}/api/health
